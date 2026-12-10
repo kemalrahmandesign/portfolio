@@ -2,7 +2,7 @@ name: Deploy hero to Pages
 
 on:
   push:
-    branches: [claude/portfolio-hero-brainstorm-oonxku, claude/pensive-cannon-wciobp]
+    branches: [claude/portfolio-hero-brainstorm-oonxku]
   workflow_dispatch:
 
 permissions:
