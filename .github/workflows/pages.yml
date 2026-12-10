@@ -29,6 +29,12 @@ jobs:
         with:
           enablement: true
 
+      # The signing page and its API run on Vercel, not here. Keep them out of
+      # the Pages site so the hidden /contract page is not also published at
+      # github.io (where signing cannot work anyway).
+      - name: Keep contract files off Pages
+        run: rm -rf contract api package.json package-lock.json vercel.json .env.example tests/contract
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

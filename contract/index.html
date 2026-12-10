@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services agreement · Kemal Rahman</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/media/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/media/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/contract/contract.css">
+</head>
+<body>
+<a class="skip" href="#estimate">Skip to services</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <span class="word">Kemal Rahman</span>
+    <span class="mono bar-mid">Services agreement</span>
+    <div class="lockchip" id="lockChip" hidden>
+      <span class="dot" aria-hidden="true"></span><span id="lockText">Unlocked</span>
+      <button type="button" class="chipbtn" id="lockNow">Lock</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <noscript><p class="noscript">This agreement needs JavaScript to show the terms and to sign. Turn it on and reload.</p></noscript>
+
+  <section class="intro wrap">
+    <p class="mono">Kemal Rahman Design · Rockville, Maryland</p>
+    <h1>Services agreement</h1>
+    <p class="lead">Pick your services to see exactly what's due and when. Every term follows below in plain language. "You" means your business; "we" means Kemal Rahman Design.</p>
+  </section>
+
+  <section class="est wrap" id="estimate" aria-labelledby="estH">
+    <h2 class="sr" id="estH">Choose services</h2>
+    <form id="pick" autocomplete="off">
+      <fieldset class="grp"><legend>Website</legend>
+        <div class="opts" id="siteOpts"></div>
+      </fieldset>
+      <fieldset class="grp"><legend>Logo</legend>
+        <div class="opts" id="logoOpts"></div>
+      </fieldset>
+      <fieldset class="grp"><legend>Monthly plan</legend>
+        <div class="opts" id="planOpts"></div>
+      </fieldset>
+
+      <fieldset class="grp disc" id="discPanel" hidden>
+        <legend>Discount <span class="mono tag">Kemal only</span></legend>
+        <p class="hint">Shown to the client on the agreement and in the PDF. Only works while you're unlocked.</p>
+        <div class="dgrid">
+          <div class="dfield"><label for="dOneType">Website and logo</label>
+            <div class="dpair"><select id="dOneType"><option value="none">No discount</option><option value="percent">% off</option><option value="fixed">$ off</option></select>
+            <input id="dOneVal" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" disabled aria-label="Website and logo discount amount"></div></div>
+          <div class="dfield"><label for="dMoType">Monthly plan</label>
+            <div class="dpair"><select id="dMoType"><option value="none">No discount</option><option value="percent">% off</option><option value="fixed">$ off</option></select>
+            <input id="dMoVal" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" disabled aria-label="Monthly plan discount amount"></div></div>
+        </div>
+        <label class="inline" id="dSetupRow" hidden><input type="checkbox" id="dSetup"><span>Waive the $350 Get Found setup fee</span></label>
+        <label class="inline" id="dHasSiteRow" hidden><input type="checkbox" id="dHasSite"><span>Their site was already built by Kemal Rahman Design (no setup fee)</span></label>
+        <div class="dfield"><label for="dLabel">Shown on the agreement as</label><input id="dLabel" type="text" maxlength="60" placeholder="Discount"></div>
+        <p class="derr" id="discErr" role="alert" hidden></p>
+      </fieldset>
+    </form>
+
+    <aside class="slip" aria-live="polite" aria-label="Your totals">
+      <p class="mono">Due at signing</p>
+      <div class="big num" id="dueNow">$0</div>
+      <p class="sub" id="dueNowNote"></p>
+      <ul class="lines" id="lines"></ul>
+      <dl class="sums" id="sums"></dl>
+      <p class="note" id="planNote"></p>
+      <div class="btns"><button class="btn ghost" type="button" id="reset">Start over</button><a class="btn" href="#sign" id="toSign">Go to signing</a></div>
+    </aside>
+  </section>
+
+  <nav class="toc" aria-label="Sections"><div class="toc-in" id="toc"></div></nav>
+
+  <div class="wrap" id="terms"></div>
+
+  <section class="wrap sign" id="sign" aria-labelledby="signH">
+    <div class="term-h"><p class="mono">1 and 13</p><h2 id="signH">Parties and signatures</h2><p class="hint">This agreement is between Kemal Rahman Design and the business below. It takes effect on the date both sides sign.</p></div>
+    <div class="signbody">
+
+      <div class="step" id="stepUnlock">
+        <div class="step-h"><span class="n">1</span><h3>Kemal approves</h3></div>
+        <p class="hint">Kemal enters his PIN to approve this agreement and countersign it. The PIN unlocks signing for this agreement only.</p>
+        <button class="btn" type="button" id="prep">Prepare to sign</button>
+        <form id="pinForm" hidden autocomplete="off">
+          <label for="pin">Kemal's PIN</label>
+          <div class="pinrow"><input id="pin" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" required><button class="btn" type="submit" id="pinGo">Unlock</button></div>
+          <p class="err" id="pinErr" role="alert" hidden></p>
+        </form>
+        <p class="okline" id="unlockedLine" hidden></p>
+      </div>
+
+      <div id="flow" class="flow locked" inert>
+        <div class="step"><div class="step-h"><span class="n">2</span><h3>Your services</h3></div>
+          <div id="signSummary" class="summary"></div>
+          <a class="textlink" href="#estimate">Change selections</a></div>
+
+        <div class="step"><div class="step-h"><span class="n">3</span><h3>Client details</h3></div>
+          <div class="fgrid">
+            <div class="f"><label for="cBiz">Business name</label><input id="cBiz" autocomplete="organization" maxlength="120" required></div>
+            <div class="f"><label for="cName">Contact name</label><input id="cName" autocomplete="name" maxlength="100" required></div>
+            <div class="f wide"><label for="cAddr">Address <span class="opt">optional</span></label><input id="cAddr" autocomplete="street-address" maxlength="240"></div>
+            <div class="f"><label for="cPhone">Phone</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" required></div>
+            <div class="f"><label for="cEmail">Email</label><input id="cEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="254" required></div>
+          </div></div>
+
+        <div class="step"><div class="step-h"><span class="n">4</span><h3>Check the email</h3></div>
+          <p class="hint">We email a 6-digit code to the address above. It proves the signed copy goes to you.</p>
+          <div class="coderow"><button class="btn ghost" type="button" id="sendCode">Email me a code</button>
+            <input id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code" aria-label="6-digit code" disabled></div>
+          <p class="okline" id="codeNote" role="status" hidden></p>
+          <p class="err" id="codeErr" role="alert" hidden></p>
+          <button class="textlink" type="button" id="skipCode">Continue without verifying (Kemal only)</button></div>
+
+        <div class="step"><div class="step-h"><span class="n">5</span><h3>Consent</h3></div>
+          <label class="inline big"><input type="checkbox" id="consent"><span id="consentText"></span></label></div>
+
+        <div class="step"><div class="step-h"><span class="n">6</span><h3>Sign</h3></div>
+          <div class="f"><label for="typed">Type your full name</label><input id="typed" autocomplete="off" autocapitalize="words" maxlength="100"></div>
+          <div class="padhead"><span class="pad-l" id="padLabel">Draw your signature</span><button class="textlink" type="button" id="padClear">Clear</button></div>
+          <div class="padwrap"><canvas id="pad" width="1000" height="320" role="img" aria-labelledby="padLabel"></canvas><span class="hand padhint" id="padHint">Sign here</span></div>
+          <p class="intent" id="intentText"></p>
+          <button class="btn go" type="button" id="signBtn"><span class="spin" aria-hidden="true"></span><span id="signLbl">Sign agreement</span></button>
+          <p class="err" id="signErr" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <div class="done" id="done" hidden tabindex="-1" role="status">
+        <h3>Signed.</h3>
+        <p id="doneMsg"></p>
+        <div class="btns"><a class="btn go" id="payBtn" href="#" rel="noopener" hidden>Continue to payment</a><button class="btn ghost" type="button" id="dlPdf">Download PDF</button><button class="btn ghost" type="button" id="newDoc">New agreement</button></div>
+        <details class="forkemal" id="forKemal" hidden><summary>For Kemal</summary><ul id="warnList"></ul></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sbar" id="sbar" aria-hidden="true"><span>Due at signing <b class="num" id="barNow">$0</b></span><b class="num" id="barMo"></b></div>
+
+<footer class="foot"><div class="wrap foot-in"><span class="word">Kemal Rahman</span><span class="mono" id="footVer"></span><a href="#top">Back to top</a></div></footer>
+
+<script type="module" src="/contract/app.js"></script>
+</body>
+</html>

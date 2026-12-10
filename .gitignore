@@ -10,3 +10,9 @@ tests/.site/
 
 # screen-reel captures and renders
 tools/reel/out/
+
+# secrets: never commit
+.env
+.env.*
+!.env.example
+.vercel/
