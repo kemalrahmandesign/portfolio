@@ -2,7 +2,7 @@ name: Deploy hero to Pages
 
 on:
   push:
-    branches: [claude/portfolio-hero-brainstorm-oonxku]
+    branches: [claude/portfolio-hero-brainstorm-oonxku, claude/pensive-cannon-wciobp]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,13 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      # The signing page and its API run on Vercel, not here. Keep them out of
+      # the Pages site so the hidden /contract page is not also published at
+      # github.io (where signing cannot work anyway). contract/terms.js and
+      # contract.css stay: the public /pricing page reads them.
+      - name: Keep contract files off Pages
+        run: rm -rf api package.json package-lock.json vercel.json .env.example tests/contract contract/index.html contract/app.js contract/thanks
 
       - uses: actions/upload-pages-artifact@v3
         with:
