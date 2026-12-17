@@ -70,6 +70,7 @@
   addEventListener('pageshow', e => { if (e.persisted && wall) wall.classList.remove('down'); });
   if (nav){
     nav.querySelectorAll('.tn-drop a').forEach(a => a.addEventListener('click', e => {
+      if (a.target === '_blank') return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault(); leave(a.getAttribute('href'));
     }));
@@ -156,14 +157,15 @@
 /* The side rail: one line per titled section. */
 (() => {
   if (!window.SideNav) return;
-  const names = { 'hero-c': 'Overview', nums: 'In numbers', reflect: 'The lesson' };
+  const names = { 'hero-c': 'Overview' };
   const items = [...document.querySelectorAll('section')].map(el => {
     const h = el.querySelector('h2');
+    if (el.dataset.nav === '-') return { label: '', el };
     let label = el.dataset.nav || (h && h.textContent.trim()) || names[[...el.classList].find(c => names[c])] || '';
     if (label.length > 26) label = label.slice(0, 25).trim() + '\u2026';
     return { label, el };
   }).filter(i => i.label);
-  const sn = SideNav.init([{ label: 'Home', home: true }, ...items], it => { if (it.home) window.__leave('../index.html'); else it.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const sn = SideNav.init([{ label: 'Home', home: true }, ...items, { label: 'Resume', href: '../Kemal_Rahman_Resume.pdf' }], it => { if (it.home) window.__leave('../index.html'); else it.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   sn.showHome(true);
   sn.show(true);
 })();

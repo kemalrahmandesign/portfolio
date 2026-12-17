@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kemal Rahman</title>
+<title>Kemal Rahman | Product Designer</title>
+<meta name="description" content="Kemal Rahman is a product designer who prototypes in real code with AI. He designed trading products used by 2M+ people at Osmosis Labs. Open to full-time product and UX roles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kemal Rahman | Product Designer">
+<meta property="og:description" content="A product designer who prototypes in real code with AI. Designed trading products used by 2M+ people at Osmosis Labs. Open to full-time product and UX roles.">
+<meta property="og:image" content="https://kemalrahman.com/media/favicon-512.png">
+<meta name="twitter:card" content="summary">
 <script>try{history.scrollRestoration='manual'}catch(e){}</script>
 <script>try{if(sessionStorage.getItem('wallIn')==='1')document.documentElement.classList.add('wall-in')}catch(e){}</script>
 <link rel="icon" href="media/favicon-32.png" type="image/png" sizes="32x32">
@@ -422,6 +428,27 @@ h1{
 }
 .cta .arw svg{width:.66em;height:.66em;display:block}
 .cta:hover .arw{transform:scale(1.1)}
+
+/* ---------- hiring: availability line and resume button ---------- */
+.avail{
+  position:absolute;z-index:2;top:clamp(10px,1.6vh,18px);left:50%;transform:translateX(-50%);
+  margin:0;width:max-content;max-width:94%;text-align:center;
+  font:600 clamp(11px,.9vw,14px)/1.35 Inter,sans-serif;letter-spacing:-.003em;color:rgba(10,10,10,.62);
+  opacity:0;transition:opacity .6s ease .7s;
+}
+.is-in .avail{opacity:1}
+.hero.is-leaving .avail{opacity:0;transition:opacity 420ms ease}
+.resume{
+  position:absolute;top:calc(100% + 12px);right:0;pointer-events:auto;
+  font:700 clamp(13px,1.05vw,17px)/1 Inter,sans-serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none;
+  padding:.7em 1.2em;border-radius:999px;border:2px solid var(--ink);background:rgba(255,255,255,.55);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .55s ease .6s,transform .55s cubic-bezier(.16,1,.3,1) .6s,background .2s ease,color .2s ease;
+}
+.is-in .resume{opacity:1;transform:none}
+.resume:hover,.resume:focus-visible{background:var(--ink);color:#fff;outline:0}
+.hero.is-leaving .resume{opacity:0;pointer-events:none;transition:opacity 420ms ease}
+.cta-wrap{position:absolute}
 
 /* ---------- clearing the plate for the take ----------
    The headline and the call to action have done their job by the time he
@@ -1010,35 +1037,6 @@ h1{
   .case-cap{flex-direction:column;gap:12px}
 }
 
-/* ---------- currently building ----------
-   Case-study cards in a disabled state: diagonal hazard stripes in ink, a
-   strip of tape across the corner, the name set big in the middle, and a
-   "coming soon" pill where "view project" would be. Not links. */
-.building{padding:0 0 clamp(60px,12vh,140px)}
-.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px)}
-.build-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.94)}
-.build-frame{
-  position:relative;overflow:hidden;border-radius:28px;aspect-ratio:3/2;box-shadow:var(--lift);
-  display:grid;place-items:center;
-  background:#e4e3e0;
-  transition:transform .5s cubic-bezier(.34,1.56,.64,1);
-}
-.build-name{
-  font:800 clamp(28px,3.4vw,52px)/1 var(--font-display);letter-spacing:-.045em;
-  text-align:center;padding:0 8%;color:rgba(10,10,10,.28);
-}
-.build-tape{
-  position:absolute;top:44px;right:-70px;transform:rotate(35deg);
-  padding:10px 90px;background:var(--ink);color:var(--bg);
-  font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;
-  background-image:repeating-linear-gradient(-45deg,transparent 0 10px,rgba(241,240,238,.14) 10px 20px);
-}
-.build .case-name{opacity:.45}
-.build-soon{
-  flex:none;font:600 14px/1 Inter,sans-serif;padding:.9em 1.3em;border-radius:50px;
-  border:1.5px dashed rgba(10,10,10,.35);color:rgba(10,10,10,.55);
-}
-@media (max-width:640px){ .build-grid{grid-template-columns:1fr} .build .case-cap{flex-direction:row;align-items:center} }
 
 /* ---------- contact ----------
    Centred and short: what is on the bench, the question, and one capsule
@@ -1081,6 +1079,9 @@ h1{
 .form-done span{font-family:var(--font-hand);font-size:24px;display:inline-block;transform:rotate(-4deg);margin-top:10px}
 .form-msg{margin:14px 0 0;font-size:15px;min-height:1.4em}
 .hp{position:absolute;left:-9999px}
+.hello-direct{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:clamp(18px,3vh,30px) 0 0;font:600 clamp(15px,1.3vw,18px)/1.3 Inter,sans-serif}
+.hello-direct a{color:var(--ink);text-underline-offset:3px}
+.hello-direct span{opacity:.4}
 .hello-find{margin:clamp(22px,4vh,38px) 0 0;font-size:14px;color:var(--grey)}
 /* The same four trinkets as the studio floor, bigger, sitting under the form
    and swaying on their own clocks; hovering one gives it the same shake. */
@@ -1249,14 +1250,17 @@ html.wall-in #wall{transform:translateY(0);transition:none}
   /* The gap exists to clear him, and on a phone there is not enough width for
      one that wide. They sit side by side, centred, with a short gap. */
   .tagline{
-    flex-direction:row;align-items:baseline;justify-content:center;gap:clamp(10px,3.4vw,20px);
-    font-size:clamp(14px,4.1vw,22px);
+    flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.1em clamp(10px,3.4vw,20px);
+    font-size:clamp(13px,3.8vw,22px);
   }
   /* Up in the gap between the tagline and his head: lower down it sat on Nova. */
   .cta-wrap{
-    top:27.5%;bottom:auto;transform:translateY(-50%);
-    left:0;right:0;justify-content:center;
+    top:29.5%;bottom:auto;transform:translateY(-50%);
+    left:0;right:0;justify-content:center;gap:10px;
   }
+  .resume{position:static;font-size:clamp(14px,4vw,17px);padding:.78em 1.1em}
+  .avail{position:static;transform:none;width:auto;margin:.8em auto 0;font-size:12px}
+  .avail .av-b{display:none}
   /* Bigger, on the floor under Nova. */
   .social{bottom:clamp(14px,3.2vh,34px);gap:clamp(14px,4.4vw,22px)}
   .social a{width:clamp(46px,12.5vw,60px)}
@@ -1287,6 +1291,7 @@ html.wall-in #wall{transform:translateY(0);transition:none}
     <a href="#experience" data-go="experience">experience</a>
     <a href="#reel" data-go="reel">work</a>
     <a href="#contact" data-go="contact">contact</a>
+    <a href="Kemal_Rahman_Resume.pdf" target="_blank" rel="noopener">resume</a>
   </div>
 </nav>
 
@@ -1309,8 +1314,9 @@ html.wall-in #wall{transform:translateY(0);transition:none}
     <h1 id="headline">Kemal Rahman</h1>
     <p class="tagline">
       <span class="t-left">Product designer</span>
-      <span class="t-right">Visual storyteller</span>
+      <span class="t-right">Prototypes in real code with AI</span>
     </p>
+    <p class="avail"><span class="av-a">Open to full-time product and UX roles.</span> <span class="av-b">Remote or hybrid in DC, MD, and Northern Virginia. U.S. citizen, clearance-eligible.</span></p>
   </div>
 
   <div class="cta-wrap">
@@ -1324,14 +1330,15 @@ html.wall-in #wall{transform:translateY(0);transition:none}
                stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </span>
       </button>
+      <a class="resume" href="Kemal_Rahman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 
   <div class="props" id="props" aria-hidden="false"></div>
 
   <div class="social" id="social">
     <a href="https://www.instagram.com/k.e.m.a.l__r?stkn=MXc3OHoxNnE1OWtwaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><img alt="" src="" data-k="ig"></a>
-    <a href="https://www.linkedin.com/in/kemal-rahman203?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><img alt="" src="" data-k="li"></a>
-    <a href="mailto:kemalrahmandesign@gmail.com" aria-label="Email"><img alt="" src="" data-k="em"></a>
+    <a href="https://www.linkedin.com/in/kemal-rahman203" target="_blank" rel="noopener" aria-label="LinkedIn"><img alt="" src="" data-k="li"></a>
+    <a href="mailto:Kemalsmain@gmail.com" aria-label="Email"><img alt="" src="" data-k="em"></a>
     <a href="https://x.com/kemal_rahman_?s=11" target="_blank" rel="noopener" aria-label="X"><img alt="" src="" data-k="xx"></a>
   </div>
 
@@ -1367,7 +1374,7 @@ html.wall-in #wall{transform:translateY(0);transition:none}
        plain text: the phrases are the only markup it needs. -->
   <section class="about" id="about">
     <div class="about-body">
-      <p class="lede"><span class="ph">Hi, I&rsquo;m Kemal!</span> <span class="ph">I&rsquo;m a product designer</span> <span class="ph">who spent the last few years</span> <span class="ph">making crypto feel a lot less scary</span> <span class="ph">for millions of people.</span> <span class="ph">Now I run my own little studio,</span> <span class="ph">building websites and brands</span> <span class="ph">that tell a story.</span></p>
+      <p class="lede"><span class="ph">Hi, I&rsquo;m Kemal!</span> <span class="ph">I&rsquo;m a product designer</span> <span class="ph">who prototypes in real code with AI.</span> <span class="ph">I spent the last few years</span> <span class="ph">designing trading products</span> <span class="ph">used by 2M+ people</span> <span class="ph">at Osmosis Labs.</span> <span class="ph">Now I&rsquo;m looking for</span> <span class="ph">my next full-time role.</span></p>
       <div class="about-cue" aria-hidden="true">keep scrolling
         <svg viewBox="0 0 22 34"><path d="M11 2c-2 8 2 14 0 28M3 23l8 9 8-9"/></svg></div>
     </div>
@@ -1384,27 +1391,18 @@ html.wall-in #wall{transform:translateY(0);transition:none}
     <ul class="xp-list" id="cv">
       <li class="xp-card">
         <div><h3 class="xp-who">Kemal Rahman Design</h3>
-          <p class="xp-what">Founder. Design and development, end to end</p></div>
-        <span class="xp-when">2026 &ndash; now</span>
+          <p class="xp-what">Founder, Design and Development</p></div>
+        <span class="xp-when">2023 to 2024, 2026 to now</span>
       </li>
-      <li class="xp-fam">
-        <ul>
-          <li class="xp-card">
-            <div><h3 class="xp-who">Polaris</h3>
-              <p class="xp-what">Senior Product Designer &amp; Lead UX/UI Researcher</p></div>
-            <span class="xp-when">2025</span>
-          </li>
-          <li class="xp-card">
-            <div><h3 class="xp-who">Osmosis DEX</h3>
-              <p class="xp-what">Junior Product Designer &amp; Lead UX/UI Researcher</p></div>
-            <span class="xp-when">2024</span>
-          </li>
-        </ul>
+      <li class="xp-card">
+        <div><h3 class="xp-who">Osmosis Labs</h3>
+          <p class="xp-what">Product Designer, promoted to Senior Product Designer and UX Researcher. Polaris and Osmosis DEX</p></div>
+        <span class="xp-when">2024 to 2025</span>
       </li>
       <li class="xp-card">
         <div><h3 class="xp-who">Brainfood</h3>
-          <p class="xp-what">UX Researcher</p></div>
-        <span class="xp-when">2020 &ndash; 21</span>
+          <p class="xp-what">Product Designer and UX Researcher</p></div>
+        <span class="xp-when">2020 to 2021</span>
       </li>
     </ul>
   </section>
@@ -1433,34 +1431,14 @@ html.wall-in #wall{transform:translateY(0);transition:none}
       <div class="case-frame"><div class="case-img"><video muted loop playsinline preload="metadata" poster="media/osmosis/web/cover.jpg" src="media/osmosis/web/cover.mp4" aria-label="Osmosis"></video></div></div>
       <div class="case-cap"><div><h3 class="case-name">Osmosis</h3><p class="case-line">Designing a trading floor for a financial system still being invented</p></div><span class="case-go">View project</span></div>
     </a>
-    <a class="case" href="work/loco.html" data-cursor="view">
-      <div class="case-frame"><div class="case-img"><video muted loop playsinline preload="metadata" poster="media/loco/hero-poster.jpg" src="media/loco/hero.mp4" aria-label="Loco Exotics"></video></div></div>
-      <div class="case-cap"><div><h3 class="case-name">Loco Exotics</h3><p class="case-line">A car repair shop, told like a film</p></div><span class="case-go">View project</span></div>
-    </a>
     <a class="case" href="work/polaris.html" data-cursor="view">
       <div class="case-frame"><div class="case-img"><img alt="Polaris app" loading="lazy" src="https://framerusercontent.com/images/ajWSdaaKEhCdiBEaPDr7HYxfOrk.png?scale-down-to=2048" style="object-position:50% 4%"></div></div>
       <div class="case-cap"><div><h3 class="case-name">Polaris</h3><p class="case-line">All tokens, all chains, one app</p></div><span class="case-go">View project</span></div>
     </a>
-  </section>
-
-  <!-- ---------- currently building ----------
-       The two clients on the bench, as cards shaped like the case studies
-       but switched off: taped over, striped, and not links yet. -->
-  <section class="building" id="building">
-    <div class="sec-head">
-      <h2 class="sec-title">Currently building</h2>
-      <span class="sec-note">under construction</span>
-    </div>
-    <div class="build-grid">
-      <div class="build" aria-disabled="true" data-cursor="soon">
-        <div class="build-frame"><img alt="" loading="lazy" src="media/building/alexandria.webp" style="object-position:0% 50%"><span class="build-tape">Under construction</span></div>
-        <div class="case-cap"><h3 class="case-name">Alexandria Car Clinic</h3><span class="build-soon">Coming soon</span></div>
-      </div>
-      <div class="build" aria-disabled="true" data-cursor="soon">
-        <div class="build-frame"><img alt="" loading="lazy" src="media/building/tokiwa.webp"><span class="build-tape">Under construction</span></div>
-        <div class="case-cap"><h3 class="case-name">Tokiwa Matcha</h3><span class="build-soon">Coming soon</span></div>
-      </div>
-    </div>
+    <a class="case" href="work/loco.html" data-cursor="view">
+      <div class="case-frame"><div class="case-img"><video muted loop playsinline preload="metadata" poster="media/loco/hero-poster.jpg" src="media/loco/hero.mp4" aria-label="Loco Exotics"></video></div></div>
+      <div class="case-cap"><div><h3 class="case-name">Loco Exotics</h3><p class="case-line">Prototyped in code, told like a film</p></div><span class="case-go">View project</span></div>
+    </a>
   </section>
 
   <!-- ---------- contact ----------
@@ -1468,8 +1446,8 @@ html.wall-in #wall{transform:translateY(0);transition:none}
        name, email, send. Nothing else to fill in. -->
   <section class="hello" id="contact">
     <div class="sec-head">
-      <h2 class="sec-title">Want to work together?</h2>
-      <span class="sec-note">I don&rsquo;t bite, promise</span>
+      <h2 class="sec-title">Hiring? Let&rsquo;s talk.</h2>
+      <span class="sec-note">open to full-time roles</span>
     </div>
     <form class="form" id="helloForm" action="https://formsubmit.co/kemalrahmandesign@gmail.com" method="POST">
       <div class="form-body">
@@ -1481,11 +1459,12 @@ html.wall-in #wall{transform:translateY(0);transition:none}
       <div class="form-done" role="status"><b>Got it, thank you!</b><span>I&rsquo;ll be in touch soon.</span></div>
     </form>
     <p class="form-msg" role="status"></p>
+    <p class="hello-direct"><a href="mailto:Kemalsmain@gmail.com">Kemalsmain@gmail.com</a><span aria-hidden="true">&middot;</span><a href="https://www.linkedin.com/in/kemal-rahman203" target="_blank" rel="noopener">LinkedIn</a><span aria-hidden="true">&middot;</span><a href="Kemal_Rahman_Resume.pdf" target="_blank" rel="noopener">Resume</a></p>
     <p class="hello-find">or find me here</p>
     <div class="hello-social" id="helloSocial">
       <a href="https://www.instagram.com/k.e.m.a.l__r?stkn=MXc3OHoxNnE1OWtwaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><img alt="" src="" data-k="ig"></a>
-    <a href="https://www.linkedin.com/in/kemal-rahman203?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><img alt="" src="" data-k="li"></a>
-    <a href="mailto:kemalrahmandesign@gmail.com" aria-label="Email"><img alt="" src="" data-k="em"></a>
+    <a href="https://www.linkedin.com/in/kemal-rahman203" target="_blank" rel="noopener" aria-label="LinkedIn"><img alt="" src="" data-k="li"></a>
+    <a href="mailto:Kemalsmain@gmail.com" aria-label="Email"><img alt="" src="" data-k="em"></a>
     <a href="https://x.com/kemal_rahman_?s=11" target="_blank" rel="noopener" aria-label="X"><img alt="" src="" data-k="xx"></a>
     </div>
     <div class="bye-stage" id="byeStage" aria-hidden="true"></div>
@@ -1853,7 +1832,7 @@ html.wall-in #wall{transform:translateY(0);transition:none}
     /* Arriving from a case study page with a section in the address goes
        straight to it, skipping the greeting and the walk. */
     const deep = location.hash.slice(1);
-    if (['about','experience','reel','cases','building','contact'].includes(deep)){
+    if (['about','experience','reel','cases','contact'].includes(deep)){
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       waveEnded = true;
       goTo(deep);
@@ -3033,8 +3012,8 @@ html.wall-in #wall{transform:translateY(0);transition:none}
 (() => {
   const w = document.getElementById('work');
   if (!window.SideNav || !w) return;
-  const sn = SideNav.init([{ label: 'Home', home: true }, ...[['about','About'],['experience','Experience'],['reel','Reel'],['cases','Case studies'],['building','Building'],['contact','Contact']]
-    .map(([id, label]) => ({ label, el: document.getElementById(id) }))], it => window.__goTo(it.home ? 'hero' : it.el.id));
+  const sn = SideNav.init([{ label: 'Home', home: true }, ...[['about','About'],['experience','Experience'],['reel','Reel'],['cases','Case studies'],['contact','Contact']]
+    .map(([id, label]) => ({ label, el: document.getElementById(id) })), { label: 'Resume', href: 'Kemal_Rahman_Resume.pdf' }], it => window.__goTo(it.home ? 'hero' : it.el.id));
   sn.showHome(true);
   const sync = () => sn.show(!w.hidden);
   new MutationObserver(sync).observe(w, { attributes: true, attributeFilter: ['hidden'] }); sync();

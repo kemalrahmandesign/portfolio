@@ -21,6 +21,13 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
     ok(`${w}: no Toyota/Lexus, no little sibling`, !/toyota|lexus|little sibling/i.test(text));
     await p.close();
   }
+  for (const w of ['osmosis','polaris','loco']){
+    const p = await open(`work/${w}.html`);
+    const t = await p.evaluate(()=>({h:[...document.querySelectorAll('.blk > .blk-head h2')].map(h=>h.textContent), txt:document.body.innerText}));
+    ok(`${w}: Problem, My role, Process, What shipped, What I learned`, t.h.join()==='Problem,My role,Process,What shipped,What I learned', t.h.join());
+    ok(`${w}: no junior, no unverified numbers`, !/junior|50k|#1 |5 \u2192 1/i.test(t.txt));
+    await p.close();
+  }
   const order = {osmosis:'loco.html', loco:'polaris.html', polaris:'osmosis.html'};
   for (const [w,next] of Object.entries(order)){
     const q = await open(`work/${w}.html`);

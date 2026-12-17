@@ -326,3 +326,13 @@ a{color:inherit}
 .back svg{width:1.15em;height:1.15em;transition:transform .35s var(--spring)}
 .back:hover,.back:focus-visible{transform:translateX(2px);outline:0}
 .back:hover svg,.back:focus-visible svg{transform:translateX(-4px)}
+
+/* Case-study structure: stage blocks (Problem, My role, Process, What shipped,
+   What I learned) with smaller sub-blocks underneath. */
+.blk.sub{padding-top:0}
+.blk.sub .blk-head h3{margin:0;font:800 clamp(24px,2.7vw,40px)/1.05 var(--display);letter-spacing:-.04em}
+.blk-body h3.subh{margin:1.6em 0 .5em;font:800 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:-.03em}
+.blk-body h3.subh:first-child{margin-top:0}
+.todo{display:block;margin:1.2em 0 0;padding:12px 16px;border:2px dashed var(--ink);border-radius:16px;font-size:15px;line-height:1.4;background:#fff}
+.todo b{margin-right:8px;letter-spacing:.08em}
+.todo-card{border:2px dashed var(--ink);background:#fff!important;box-shadow:none!important}
