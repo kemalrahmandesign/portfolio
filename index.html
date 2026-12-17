@@ -438,16 +438,6 @@ h1{
 }
 .is-in .avail{opacity:1}
 .hero.is-leaving .avail{opacity:0;transition:opacity 420ms ease}
-.resume{
-  position:absolute;top:calc(100% + 12px);right:0;pointer-events:auto;
-  font:700 clamp(13px,1.05vw,17px)/1 Inter,sans-serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none;
-  padding:.7em 1.2em;border-radius:999px;border:2px solid var(--ink);background:rgba(255,255,255,.55);
-  opacity:0;transform:translateY(14px);
-  transition:opacity .55s ease .6s,transform .55s cubic-bezier(.16,1,.3,1) .6s,background .2s ease,color .2s ease;
-}
-.is-in .resume{opacity:1;transform:none}
-.resume:hover,.resume:focus-visible{background:var(--ink);color:#fff;outline:0}
-.hero.is-leaving .resume{opacity:0;pointer-events:none;transition:opacity 420ms ease}
 .cta-wrap{position:absolute}
 
 /* ---------- clearing the plate for the take ----------
@@ -1258,7 +1248,6 @@ html.wall-in #wall{transform:translateY(0);transition:none}
     top:29.5%;bottom:auto;transform:translateY(-50%);
     left:0;right:0;justify-content:center;gap:10px;
   }
-  .resume{position:static;font-size:clamp(14px,4vw,17px);padding:.78em 1.1em}
   .avail{position:static;transform:none;width:auto;margin:.8em auto 0;font-size:12px}
   .avail .av-b{display:none}
   /* Bigger, on the floor under Nova. */
@@ -1291,7 +1280,6 @@ html.wall-in #wall{transform:translateY(0);transition:none}
     <a href="#experience" data-go="experience">experience</a>
     <a href="#reel" data-go="reel">work</a>
     <a href="#contact" data-go="contact">contact</a>
-    <a href="Kemal_Rahman_Resume.pdf" target="_blank" rel="noopener">resume</a>
   </div>
 </nav>
 
@@ -1330,7 +1318,6 @@ html.wall-in #wall{transform:translateY(0);transition:none}
                stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </span>
       </button>
-      <a class="resume" href="Kemal_Rahman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 
   <div class="props" id="props" aria-hidden="false"></div>
@@ -1459,7 +1446,7 @@ html.wall-in #wall{transform:translateY(0);transition:none}
       <div class="form-done" role="status"><b>Got it, thank you!</b><span>I&rsquo;ll be in touch soon.</span></div>
     </form>
     <p class="form-msg" role="status"></p>
-    <p class="hello-direct"><a href="mailto:Kemalsmain@gmail.com">Kemalsmain@gmail.com</a><span aria-hidden="true">&middot;</span><a href="https://www.linkedin.com/in/kemal-rahman203" target="_blank" rel="noopener">LinkedIn</a><span aria-hidden="true">&middot;</span><a href="Kemal_Rahman_Resume.pdf" target="_blank" rel="noopener">Resume</a></p>
+    <p class="hello-direct"><a href="mailto:Kemalsmain@gmail.com">Kemalsmain@gmail.com</a><span aria-hidden="true">&middot;</span><a href="https://www.linkedin.com/in/kemal-rahman203" target="_blank" rel="noopener">LinkedIn</a></p>
     <p class="hello-find">or find me here</p>
     <div class="hello-social" id="helloSocial">
       <a href="https://www.instagram.com/k.e.m.a.l__r?stkn=MXc3OHoxNnE1OWtwaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><img alt="" src="" data-k="ig"></a>
@@ -3013,7 +3000,7 @@ html.wall-in #wall{transform:translateY(0);transition:none}
   const w = document.getElementById('work');
   if (!window.SideNav || !w) return;
   const sn = SideNav.init([{ label: 'Home', home: true }, ...[['about','About'],['experience','Experience'],['reel','Reel'],['cases','Case studies'],['contact','Contact']]
-    .map(([id, label]) => ({ label, el: document.getElementById(id) })), { label: 'Resume', href: 'Kemal_Rahman_Resume.pdf' }], it => window.__goTo(it.home ? 'hero' : it.el.id));
+    .map(([id, label]) => ({ label, el: document.getElementById(id) }))], it => window.__goTo(it.home ? 'hero' : it.el.id));
   sn.showHome(true);
   const sync = () => sn.show(!w.hidden);
   new MutationObserver(sync).observe(w, { attributes: true, attributeFilter: ['hidden'] }); sync();

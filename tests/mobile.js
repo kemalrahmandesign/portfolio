@@ -18,7 +18,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
     items:[...document.querySelectorAll('#tnDrop a')].map(a=>a.textContent),
     op:getComputedStyle(document.getElementById('tnDrop')).opacity}));
   ok('a tap on the face rolls the menu down', drop.on && drop.op==='1', JSON.stringify(drop));
-  ok('the menu has home written out', drop.items[0]==='home' && drop.items.length===6);
+  ok('the menu has home written out', drop.items[0]==='home' && drop.items.length===5);
   await p.tap('#tnDrop a[data-go="contact"]'); await p.waitForTimeout(1500);
   const c = await p.evaluate(()=>{const r=document.getElementById('contact').getBoundingClientRect(); return {top:Math.round(r.top), dropped:document.getElementById('topnav').classList.contains('dropped')};});
   ok('tapping a line goes there and closes the menu', Math.abs(c.top) < 120 && !c.dropped, JSON.stringify(c));

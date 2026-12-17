@@ -84,7 +84,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
   await p.waitForTimeout(2000);
   await p.mouse.move(30,450); await p.waitForTimeout(700);
   const rail = await E(()=>[...document.querySelectorAll('.sn .sn-link')].filter(a=>getComputedStyle(a.parentElement).display!=='none').map(a=>a.textContent));
-  ok('side rail: Home first, then the sections', rail.join()==='Home,About,Experience,Reel,Case studies,Contact,Resume', rail.join());
+  ok('side rail: Home first, then the sections', rail.join()==='Home,About,Experience,Reel,Case studies,Contact', rail.join());
   await p.mouse.move(700,700); await p.waitForTimeout(500);
 
   // about

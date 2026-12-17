@@ -98,7 +98,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
   const t1 = await ty.evaluate(()=>({pop:document.getElementById('about').classList.contains('pop'), op:+getComputedStyle(document.querySelector('#about .lede')).opacity,
     rail:+getComputedStyle(document.querySelector('.sn')).opacity, rows:document.querySelectorAll('.sn .sn-link').length}));
   ok('about pops in with no typing', t1.pop && t1.op===1, JSON.stringify(t1));
-  ok('side rail shows, Home first', t1.rail===1 && t1.rows===7 && (await ty.evaluate(()=>getComputedStyle(document.querySelector('.sn .sn-link').parentElement).display))!=='none', JSON.stringify(t1));
+  ok('side rail shows, Home first', t1.rail===1 && t1.rows===6 && (await ty.evaluate(()=>getComputedStyle(document.querySelector('.sn .sn-link').parentElement).display))!=='none', JSON.stringify(t1));
   await ty.hover('.sn'); await ty.waitForTimeout(700);
   ok('hovering the rail opens the names', await ty.evaluate(()=>+getComputedStyle(document.querySelector('.sn-link')).opacity>0.4));
   await ty.click('.sn-link >> nth=2'); await ty.waitForTimeout(1800);

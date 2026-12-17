@@ -165,7 +165,7 @@
     if (label.length > 26) label = label.slice(0, 25).trim() + '\u2026';
     return { label, el };
   }).filter(i => i.label);
-  const sn = SideNav.init([{ label: 'Home', home: true }, ...items, { label: 'Resume', href: '../Kemal_Rahman_Resume.pdf' }], it => { if (it.home) window.__leave('../index.html'); else it.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const sn = SideNav.init([{ label: 'Home', home: true }, ...items], it => { if (it.home) window.__leave('../index.html'); else it.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   sn.showHome(true);
   sn.show(true);
 })();

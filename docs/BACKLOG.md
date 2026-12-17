@@ -130,7 +130,7 @@ he waves you in.
 - **The montage** is a grey placeholder. It needs the real reel.
 
 ## Hiring refresh (Dec 2026), open items
-- Drop `Kemal_Rahman_Resume.pdf` at the repo root. The hero button, contact link, side rail and phone menu all point at it.
-- Fill or delete the `TODO` boxes on the three case-study pages (one outcome each, Loco research line).
+- No resume link on the site by decision. Add one later if wanted.
 - The contact form still posts to the old FormSubmit address; the page shows Kemalsmain@gmail.com. Switching the form means re-confirming the FormSubmit activation email.
+- The case studies have no outcome numbers beyond 2M+ on purpose. Add one per page only with a number Kemal confirms.
 - Pricing page lives on another branch; rules for it are in CLAUDE.md.
