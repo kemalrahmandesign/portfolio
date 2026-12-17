@@ -38,7 +38,7 @@
   const MINOR = 2;                      // quiet lines between two names
 
   function init(items, jump){
-    items = items.filter(i => i && (i.el || i.home));
+    items = items.filter(i => i && (i.el || i.home || i.href));
     if (items.length < 2) return { show(){} };
     const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
 
@@ -58,7 +58,9 @@
         if (!m){
           const a = document.createElement('a'); a.className = 'sn-link'; a.href = '#';
           a.textContent = it.label;
+          if (it.href) { a.href = it.href; a.target = '_blank'; a.rel = 'noopener'; }
           a.addEventListener('click', e => {
+            if (it.href) return;   // a plain link: let the browser open it
             e.preventDefault();
             if (jump) jump(it); else it.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
             root.classList.remove('open');
@@ -80,7 +82,7 @@
     const lead = Math.max(0, items.findIndex(i => i.el));
     function where(){
       const line = innerHeight * 0.4;
-      const real = items.slice(lead);
+      const real = items.filter(i => i.el);
       const tops = real.map(i => i.el.getBoundingClientRect().top);
       if (tops[0] > line) return Math.max(0, lead - 1);
       let k = 0;

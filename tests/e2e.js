@@ -37,7 +37,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
   ok('springs back', (await E(()=>getComputedStyle(document.getElementById('heroSlide')).transform))==='none');
 
   // socials
-  const want = {Instagram:'instagram.com/k.e.m.a.l__r', LinkedIn:'linkedin.com/in/kemal-rahman203', X:'x.com/kemal_rahman_', Email:'mailto:kemalrahmandesign@gmail.com'};
+  const want = {Instagram:'instagram.com/k.e.m.a.l__r', LinkedIn:'linkedin.com/in/kemal-rahman203', X:'x.com/kemal_rahman_', Email:'mailto:Kemalsmain@gmail.com'};
   const sl = await E(()=>[...document.querySelectorAll('.social a, .hello-social a')].map(a=>[a.getAttribute('aria-label'),a.getAttribute('href')]));
   ok('both rows of socials point at the real accounts', sl.length===8 && sl.every(([k,h])=>h.includes(want[k])), JSON.stringify(sl.map(x=>x[0])));
   ok('socials sway idle', (await E(()=>getComputedStyle(document.querySelector('.social img')).animationName))==='sway');
@@ -84,7 +84,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
   await p.waitForTimeout(2000);
   await p.mouse.move(30,450); await p.waitForTimeout(700);
   const rail = await E(()=>[...document.querySelectorAll('.sn .sn-link')].filter(a=>getComputedStyle(a.parentElement).display!=='none').map(a=>a.textContent));
-  ok('side rail: Home first, then the sections', rail.join()==='Home,About,Experience,Reel,Case studies,Building,Contact', rail.join());
+  ok('side rail: Home first, then the sections', rail.join()==='Home,About,Experience,Reel,Case studies,Contact', rail.join());
   await p.mouse.move(700,700); await p.waitForTimeout(500);
 
   // about
@@ -132,7 +132,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
 
   // the reel: about and experience
   ok('about words keep their spaces', (await E(()=>
-    document.querySelector('.lede').textContent.replace(/\s+/g,' ').includes('I’m a product designer who spent'))));
+    document.querySelector('.lede').textContent.replace(/\s+/g,' ').includes('I’m a product designer who prototypes in real code'))));
   const aboutRead = async at => { await p.evaluate(v=>{const a=document.getElementById('about');
       scrollTo(0, a.getBoundingClientRect().top + scrollY + (a.offsetHeight - innerHeight) * v);}, at);
     if (at===0) await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.about-cue')).opacity>0.9,null,{timeout:5000}).catch(()=>{});
@@ -148,18 +148,18 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
   const xp = await E(()=>({cards:[...document.querySelectorAll('.xp-card')].map(c=>c.querySelector('.xp-who').textContent),
     fam:[...document.querySelectorAll('.xp-fam .xp-who')].map(c=>c.textContent),
     shown:[...document.querySelectorAll('.xp-card')].every(c=>getComputedStyle(c).opacity==='1')}));
-  ok('four places, Osmosis and Polaris as one family', xp.cards.length===4 && xp.fam.join()==='Polaris,Osmosis DEX', JSON.stringify(xp));
+  ok('three places, matching the resume', xp.cards.map(c=>c).join()==='Kemal Rahman Design,Osmosis Labs,Brainfood', JSON.stringify(xp));
+  ok('no junior titles or dashes in the timeline', (await E(()=>!/junior|lead ux|[\u2013\u2014]/i.test(document.getElementById('experience').innerText))));
   ok('experience cards land', xp.shown);
   ok('no reel chrome left', (await E(()=>!document.querySelector('.chrome,.ch-k,.xp-dot'))));
   const hello = await E(()=>({fields:[...document.querySelectorAll('#contact form input:not(.hp)')].map(i=>i.name),
     send:!!document.querySelector('#contact .send')}));
-  ok('contact has no separate email line, the email icon does the job', (await E(()=>!document.querySelector('.hello-mail') && !!document.querySelector('.hello-social a[href="mailto:kemalrahmandesign@gmail.com"]'))));
+  ok('contact has no separate email line, the email icon does the job', (await E(()=>!document.querySelector('.hello-mail') && !!document.querySelector('.hello-social a[href="mailto:Kemalsmain@gmail.com"]'))));
   ok('contact is just name, email and a button', hello.fields.join()==='name,email' && hello.send, JSON.stringify(hello));
-  const build = await E(()=>[...document.querySelectorAll('#building .build')].map(b=>({n:b.querySelector('.case-name').textContent, link:!!b.closest('a')||b.tagName==='A'})));
-  ok('currently building shows both clients, not clickable', build.length===2 && build.map(b=>b.n).join()==='Alexandria Car Clinic,Tokiwa Matcha' && build.every(b=>!b.link), JSON.stringify(build));
+  ok('no building section left', (await E(()=>!document.getElementById('building') && !/coming soon|under construction/i.test(document.body.innerText))));
   const cases = await E(()=>({n:document.querySelectorAll('.case').length,
     titles:document.querySelectorAll('.case-title,.case-meta').length}));
-  ok('three case studies, each linking to its page', cases.n===3 && (await E(()=>[...document.querySelectorAll('.case')].map(c=>c.getAttribute('href')).join())) === 'work/osmosis.html,work/loco.html,work/polaris.html', JSON.stringify(cases));
+  ok('three case studies, each linking to its page', cases.n===3 && (await E(()=>[...document.querySelectorAll('.case')].map(c=>c.getAttribute('href')).join())) === 'work/osmosis.html,work/polaris.html,work/loco.html', JSON.stringify(cases));
   await p.evaluate(()=>{const c=document.querySelectorAll('.case')[1];
     scrollTo(0, c.getBoundingClientRect().top + scrollY - innerHeight*0.25);});
   await p.waitForTimeout(700);

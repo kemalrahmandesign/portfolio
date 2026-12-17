@@ -128,3 +128,9 @@ he waves you in.
   need the real shots. There is deliberately no title or caption on them: in
   the reference the work carries its own name inside the picture.
 - **The montage** is a grey placeholder. It needs the real reel.
+
+## Hiring refresh (Dec 2026), open items
+- No resume link on the site by decision. Add one later if wanted.
+- The contact form still posts to the old FormSubmit address; the page shows Kemalsmain@gmail.com. Switching the form means re-confirming the FormSubmit activation email.
+- The case studies have no outcome numbers beyond 2M+ on purpose. Add one per page only with a number Kemal confirms.
+- Pricing page lives on another branch; rules for it are in CLAUDE.md.
