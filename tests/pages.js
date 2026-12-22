@@ -11,7 +11,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
     await p.route('**/d2ol7oe51mr4n9.cloudfront.net/**', r=>r.fulfill({status:200,body:'x'}));
     await p.goto('http://127.0.0.1:8099/'+path,{waitUntil:'load'}); await p.waitForTimeout(900); return p; };
 
-  for (const w of ['osmosis','polaris','loco']){
+  for (const w of ['osmosis','polaris','loco','brief']){
     const p = await open(`work/${w}.html`);
     const nav = await p.evaluate(()=>({face:!!document.getElementById('tnFace'),
       links:[...document.querySelectorAll('.tn-drop a')].map(a=>a.getAttribute('aria-label')||a.textContent)}));
@@ -21,14 +21,14 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
     ok(`${w}: no Toyota/Lexus, no little sibling`, !/toyota|lexus|little sibling/i.test(text));
     await p.close();
   }
-  for (const w of ['osmosis','polaris','loco']){
+  for (const w of ['osmosis','polaris','loco','brief']){
     const p = await open(`work/${w}.html`);
     const t = await p.evaluate(()=>({h:[...document.querySelectorAll('.blk > .blk-head h2')].map(h=>h.textContent), txt:document.body.innerText}));
     ok(`${w}: Problem, My role, Process, What shipped, What I learned`, t.h.join()==='Problem,My role,Process,What shipped,What I learned', t.h.join());
     ok(`${w}: no junior, no unverified numbers`, !/junior|50k|#1 |5 \u2192 1/i.test(t.txt));
     await p.close();
   }
-  const order = {osmosis:'loco.html', loco:'polaris.html', polaris:'osmosis.html'};
+  const order = {osmosis:'loco.html', loco:'brief.html', brief:'polaris.html', polaris:'osmosis.html'};
   for (const [w,next] of Object.entries(order)){
     const q = await open(`work/${w}.html`);
     ok(`${w}: next story goes to ${next}`, (await q.evaluate(()=>document.querySelector('.next').getAttribute('href')))===next);

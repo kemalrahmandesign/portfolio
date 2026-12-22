@@ -159,7 +159,7 @@ const ok = (n,c,d='') => console.log((c?'PASS':'FAIL')+'  '+n+(d?'  '+d:''));
   ok('no building section left', (await E(()=>!document.getElementById('building') && !/coming soon|under construction/i.test(document.body.innerText))));
   const cases = await E(()=>({n:document.querySelectorAll('.case').length,
     titles:document.querySelectorAll('.case-title,.case-meta').length}));
-  ok('three case studies, each linking to its page', cases.n===3 && (await E(()=>[...document.querySelectorAll('.case')].map(c=>c.getAttribute('href')).join())) === 'work/osmosis.html,work/polaris.html,work/loco.html', JSON.stringify(cases));
+  ok('four case studies, each linking to its page', cases.n===4 && (await E(()=>[...document.querySelectorAll('.case')].map(c=>c.getAttribute('href')).join())) === 'work/osmosis.html,work/polaris.html,work/loco.html,work/brief.html', JSON.stringify(cases));
   await p.evaluate(()=>{const c=document.querySelectorAll('.case')[1];
     scrollTo(0, c.getBoundingClientRect().top + scrollY - innerHeight*0.25);});
   await p.waitForTimeout(700);
